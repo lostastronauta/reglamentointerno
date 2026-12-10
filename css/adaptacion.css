@@ -1,0 +1,43 @@
+/* ADAPTACIÓN
+   Cambios según el tamaño de la pantalla y para imprimir. Va al final: ajusta lo que definen los demás archivos. */
+
+/* Pantalla amplia: en el autodiagnóstico, cada ventana tiene su propio desplazamiento. */
+@media(min-width:901px){
+ .ver{align-items:stretch}
+ .ver>div:last-child{position:sticky;top:calc(var(--barra-alto) + 16px);height:calc(100vh - var(--barra-alto) - 32px);min-height:420px;overflow-y:auto;padding:0 6px 16px 4px}
+ .ver-avance{top:0}
+}
+
+/* Tableta y celular: una columna; nada queda fijo. */
+@media(max-width:900px){
+ .entradas,.ver{grid-template-columns:minmax(0,1fr)}
+ .ver-pdf{position:static;height:70vh}
+ .ver-avance{position:static}
+ .ver-lista,.ver-sec-nota{margin-left:0}
+ .marco{padding:16px var(--margen-lateral-movil) 36px}
+ .barra{position:static}
+ .barra-in{padding:8px var(--margen-lateral-movil);gap:8px;flex-wrap:wrap}
+ .barra-botones{margin-left:0;flex:1 1 100%;flex-wrap:wrap}
+ .caja{padding:14px 16px}
+ .cab-banner img{max-height:64px}
+}
+
+/* Celular: el bloque de portada y el pie pasan a una columna. */
+@media(max-width:600px){
+ .cartel-in{flex-direction:column;align-items:flex-start;gap:16px;padding-top:28px;padding-bottom:28px;min-height:0}
+ .cartel .icono{width:64px;height:64px}
+ .cartel .icono::before{width:32px;height:32px}
+ .pie-in{grid-template-columns:minmax(0,1fr)}
+ .pie-logo{grid-row:auto}
+}
+
+/* Movimiento: transiciones breves, solo si la persona no pidió reducirlo. */
+@media(prefers-reduced-motion:no-preference){
+ .entrada{transition:box-shadow .18s ease,border-color .18s ease,transform .18s ease}
+ a.entrada:hover{transform:translateY(-3px)}
+ .medidor span{transition:width .3s ease}
+ .btn,.entrada .ir,.opcion{transition:background-color .15s ease,border-color .15s ease,color .15s ease}
+}
+
+/* Impresión: solo el contenido. */
+@media print{.cab-banner,.cartel,.barra,.pie,.guardar{display:none}}

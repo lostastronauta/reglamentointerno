@@ -1,0 +1,20 @@
+/* BASE
+   Reglas generales de la página: caja, texto, enlaces, foco del teclado y ayudas de accesibilidad.
+   Usa las variables de identidad.css. No hay colores ni tipografías escritos aquí. */
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--fondo-suave);color:var(--color-texto);font-family:var(--fuente-texto);font-size:var(--texto-base);line-height:var(--interlineado)}
+h1,h2,h3,h4{font-family:var(--fuente-titulos);line-height:1.25;margin:0}
+p{margin:0 0 .7em}
+a{color:var(--color-enlace)}
+
+/* Foco del teclado: siempre visible, con halo blanco para que se distinga sobre cualquier fondo. */
+:focus-visible{outline:3px solid var(--foco);outline-offset:2px;box-shadow:0 0 0 5px var(--blanco)}
+
+/* «Ir al contenido»: aparece al recibir el foco. */
+.salto{position:absolute;left:-999px;top:0;background:var(--blanco);padding:8px 12px;z-index:50}
+.salto:focus{left:8px;top:8px}
+
+/* Texto solo para lector de pantalla. */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}

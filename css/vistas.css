@@ -1,0 +1,123 @@
+/* VISTAS
+   Estilos propios de cada vista, en el orden de los módulos: cabecera de vista, portada (inicio) y autodiagnóstico.
+   Lo que comparten está en componentes.css. */
+
+/* ---- Cabecera de vista ---- */
+.vista-cab{margin-bottom:18px}
+.vista-rotulo{font-size:var(--texto-menor);text-transform:uppercase;letter-spacing:.06em;color:var(--color-principal);font-weight:var(--peso-negrita);margin:0 0 4px}
+.vista-cab h1{font-size:clamp(26px,3vw,34px);font-weight:var(--peso-titulo)}
+.vista-cab .bajada{font-size:var(--texto-lectura);margin:8px 0 0;max-width:68ch}
+
+/* ---- Portada (inicio): cabecera con el degradado institucional y una entrada por herramienta ---- */
+body.portada .marco{max-width:var(--ancho-portada);padding-top:32px}
+body.portada .barra-botones{display:none}
+body.portada .vista-cab{text-align:center;margin-bottom:28px;background:var(--degradado-marca);color:var(--blanco);border-radius:var(--radio-bloque);padding:44px 28px 40px;box-shadow:var(--sombra-tarjeta)}
+body.portada .vista-cab h1{font-size:clamp(30px,4vw,44px);color:var(--blanco)}
+body.portada .vista-cab h1::after{content:"";display:block;width:72px;height:5px;border-radius:var(--radio-pildora);background:var(--color-acento);margin:10px auto 0}   /* línea de acento, decorativa */
+body.portada .vista-cab .vista-rotulo,body.portada .vista-cab .bajada{color:var(--blanco)}
+body.portada .vista-cab .bajada{margin-left:auto;margin-right:auto}
+.entradas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin:8px 0 20px}
+/* Cada entrada tiene su tono (--tono, --tono-fondo) y su ícono (--icono). */
+.entrada{--tono:var(--color-principal);--tono-fondo:var(--color-principal-fondo);position:relative;overflow:hidden;display:flex;flex-direction:column;gap:12px;background:var(--fondo-superficie);border:var(--borde-normal) solid var(--borde-suave);border-radius:var(--radio-bloque);box-shadow:var(--sombra-tarjeta);padding:38px 32px 32px;color:var(--color-texto);text-decoration:none;min-height:300px}
+.entrada::before{content:"";position:absolute;inset:0 0 auto 0;height:8px;background:var(--tono)}
+.entrada-autodiagnostico{--icono:var(--icono-autodiagnostico)}
+.entrada-construir{--icono:var(--icono-construir)}
+a.entrada:hover,a.entrada:focus-visible{border-color:var(--tono);box-shadow:var(--sombra-elevada)}
+.entrada .icono{flex:none;width:68px;height:68px;border-radius:50%;background:var(--tono-fondo);display:grid;place-items:center;margin-bottom:4px}
+.entrada .icono::before{content:"";width:34px;height:34px;background:var(--tono);-webkit-mask:var(--icono) center/contain no-repeat;mask:var(--icono) center/contain no-repeat}
+.entrada .rot{font-size:var(--texto-menor);font-weight:var(--peso-negrita);text-transform:uppercase;letter-spacing:.06em;color:var(--tono)}
+.entrada strong{font-family:var(--fuente-titulos);font-weight:var(--peso-titulo);font-size:30px;line-height:1.2}
+.entrada .txt{font-size:var(--texto-lectura);color:var(--color-texto-secundario);flex:1;line-height:1.5}
+.entrada .ir{background:var(--tono);color:var(--blanco);font-weight:var(--peso-negrita);display:inline-block;align-self:flex-start;padding:10px 20px;border:var(--borde-normal) solid var(--tono);border-radius:var(--radio-control)}
+a.entrada:hover .ir{background:var(--color-principal-oscuro);border-color:var(--color-principal-oscuro)}
+/* Entrada que todavía no está disponible: apagada, sin enlace, con un candado y el aviso «Próximamente». */
+.entrada.bloqueada{--tono:var(--color-texto-secundario);--tono-fondo:var(--borde-suave);background:var(--fondo-suave);border-style:dashed;border-color:var(--borde-control);box-shadow:none;cursor:default}
+.entrada.bloqueada strong{color:var(--color-texto-secundario)}
+.entrada .pronto{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;padding:8px 16px;border:var(--borde-normal) solid var(--borde-control);border-radius:var(--radio-pildora);background:var(--fondo-superficie);color:var(--color-texto-secundario);font-weight:var(--peso-negrita)}
+.entrada .pronto::before{content:"";width:16px;height:16px;background:currentColor;-webkit-mask:var(--icono-candado) center/contain no-repeat;mask:var(--icono-candado) center/contain no-repeat}
+.portada-pie{text-align:center;margin-top:8px}
+
+/* ---- Autodiagnóstico: el reglamento a un lado y los contenidos al otro ---- */
+body.ancha .marco,body.ancha .barra-in{max-width:var(--ancho-ventanas)}
+body.ancha .vista-cab{margin-bottom:10px}
+body.ancha .vista-cab h1{font-size:26px}
+body.ancha .vista-cab .bajada{margin-top:4px;font-size:15px;max-width:none}
+.ver{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px;align-items:start}
+/* ventana izquierda: el reglamento */
+.ver-pdf{position:sticky;top:calc(var(--barra-alto) + 16px);height:calc(100vh - var(--barra-alto) - 32px);min-height:420px;display:flex;flex-direction:column;overflow:hidden;background:var(--fondo-superficie);border:var(--borde-fino) solid var(--borde-suave);border-radius:var(--radio-bloque)}
+.ver-pdf iframe{flex:1;border:0;width:100%}
+.ver-pdf-cab{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 12px;border-bottom:var(--borde-fino) solid var(--borde-suave);font-size:14px;min-height:48px}
+.ver-pdf-cab span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ver-buscar{font:inherit;font-size:15px;flex:1 1 160px;margin:0;border:var(--borde-normal) solid var(--borde-control);border-radius:var(--radio-control);padding:6px 10px}
+.ver-vacio{margin:auto;padding:24px;text-align:center;max-width:46ch}
+.ver-vacio h2{font-size:22px;font-weight:var(--peso-titulo);margin:0 0 8px}
+.ver-doc{flex:1;overflow-y:auto;padding:18px 24px;font-size:15px;line-height:1.55}                 /* reglamento en Word, como texto */
+.ver-doc p{margin:0 0 .7em}
+.ver-doc h3{font-size:17px;font-weight:var(--peso-negrita);margin:1.1em 0 .4em}
+.ver-doc .hallada{background:var(--fondo-suave);box-shadow:inset 3px 0 0 var(--color-principal);padding-left:8px}   /* párrafo que contiene lo buscado */
+.ver-doc .hallada.actual{outline:2px solid var(--color-principal);outline-offset:2px}
+.ver-doc:focus-visible,.ver-pdf iframe:focus-visible{outline-offset:-4px}
+/* ventana derecha, pasos: título con número y nota */
+.ver-paso{margin:0 0 12px}
+.ver-paso-tit{display:flex;align-items:center;gap:10px;font-size:18px;font-weight:var(--peso-titulo);margin:0 0 4px}
+.ver-num{flex:none;width:26px;height:26px;border-radius:50%;background:var(--color-principal-oscuro);color:var(--blanco);font-size:14px;display:inline-flex;align-items:center;justify-content:center}
+.ver-paso-nota{font-size:var(--texto-menor);color:var(--color-texto-secundario);margin:0 0 8px;line-height:1.4}
+/* paso 1: una tarjeta por pregunta, en una línea */
+.ver-pregs{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:6px}
+.ver-preg{display:flex;justify-content:space-between;align-items:center;gap:8px;min-width:0;margin:0;padding:6px 10px;background:var(--fondo-superficie);border:var(--borde-fino) solid var(--borde-suave);border-radius:var(--radio-bloque)}
+.ver-preg.falta{border-left:4px solid var(--color-principal)}
+.ver-preg legend{float:left;width:auto;padding:0;font-size:14px;line-height:1.3}
+.ver-preg .opciones{flex:none;flex-wrap:nowrap;gap:4px}
+.ver-preg .opcion{padding:3px 10px;font-size:14px;gap:5px}
+.ver-preg .opcion input{width:15px;height:15px}
+.ver-preg.ancha{grid-column:1/-1;flex-wrap:wrap}
+.ver-preg.ancha legend{width:100%}
+.ver-preg.ancha .opciones{flex:1 1 100%;flex-wrap:wrap}
+/* paso 2: avance, siempre a la vista */
+.ver-avance{position:sticky;top:var(--barra-alto);z-index:5;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;align-items:baseline;background:var(--fondo-superficie);border:var(--borde-fino) solid var(--borde-suave);border-left:5px solid var(--color-principal);border-radius:var(--radio-bloque);box-shadow:var(--sombra-tarjeta);padding:8px 14px;margin:0 0 12px}
+.ver-avance strong{font-size:15px}
+.ver-avance .n{font-size:22px;font-weight:var(--peso-titulo);color:var(--color-principal);white-space:nowrap}
+.ver-avance .medidor{grid-column:1 / -1;display:block;max-width:none;height:12px}
+.ver-avance .nota{grid-column:1 / -1;font-size:var(--texto-menor);line-height:1.3;margin:2px 0 0}
+/* leyenda de los tres rótulos y filtros de la lista */
+.ver-barra-filtros{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 14px;margin:0 0 10px}
+.ver-leyenda{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:4px 14px;font-size:var(--texto-menor);color:var(--color-texto-secundario)}
+.ver-filtros{display:inline-flex;border:var(--borde-fino) solid var(--borde-control);border-radius:var(--radio-pildora);overflow:hidden;background:var(--fondo-superficie)}
+.ver-filtro{font:inherit;font-size:14px;border:0;background:none;padding:5px 12px;cursor:pointer;color:var(--color-texto)}
+.ver-filtro+.ver-filtro{border-left:var(--borde-fino) solid var(--borde-control)}
+.ver-filtro[aria-pressed="true"]{background:var(--color-principal-oscuro);color:var(--blanco);font-weight:var(--peso-negrita)}
+/* capítulos */
+.ver-cap{background:var(--fondo-superficie);border:var(--borde-fino) solid var(--borde-suave);border-radius:var(--radio-bloque);box-shadow:var(--sombra-tarjeta);padding:2px 14px;margin:0 0 8px}
+.ver-cap[open]>summary{color:var(--color-principal)}
+.ver-cap>summary{cursor:pointer;display:flex;justify-content:space-between;gap:10px;align-items:center;font-weight:var(--peso-negrita);padding:8px 0;min-height:44px}
+.ver-cap .cuenta{font-size:var(--texto-menor);font-weight:400;color:var(--color-texto-secundario);white-space:nowrap}
+.ver-cap .cuenta.ok{color:var(--color-principal);font-weight:var(--peso-negrita)}
+/* secciones: una línea con casilla, título, cuenta y cuántos contenidos hay de cada rótulo */
+.ver-sec{border-top:var(--borde-fino) solid var(--borde-suave)}
+.ver-sec-cab{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:10px;align-items:center;padding:6px 0}
+.ver-sec-cab>input,.ver-item>input{width:22px;height:22px;margin:0;accent-color:var(--color-principal)}
+.ver-sec-tit{font:inherit;text-align:left;background:none;border:0;padding:2px 0;cursor:pointer;color:var(--color-texto);min-width:0}
+.ver-sec-tit>span{display:block;font-weight:var(--peso-negrita);font-size:15px;line-height:1.3}
+.ver-sec-tit small{display:block;font-size:var(--texto-menor);color:var(--color-texto-secundario)}
+.ver-sec-tit:hover>span{color:var(--color-principal)}
+.ver-puntos{display:inline-flex;gap:4px}
+.ver-pt{min-width:22px;height:22px;padding:0 6px;border-radius:var(--radio-pildora);font-size:12px;font-weight:var(--peso-negrita);display:inline-flex;align-items:center;justify-content:center}
+.ver-sec-nota{margin:0 0 6px 32px}
+/* contenidos de una sección abierta */
+.ver-lista{list-style:none;margin:0 0 8px 32px;padding:0}
+.ver-item{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:8px;align-items:start;padding:5px 6px;border-top:var(--borde-fino) solid var(--borde-suave);border-radius:var(--radio-control);line-height:1.35}
+.ver-item:first-child{border-top:0}
+.ver-item:has(>input:checked){background:var(--color-principal-fondo)}
+.ver-item-txt{font:inherit;font-size:14px;text-align:left;background:none;border:0;padding:0;cursor:pointer;color:var(--color-texto);min-width:0}
+.ver-item-tit{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ver-item.abierto .ver-item-tit{display:block}
+.ver-item-fuente{display:none;font-size:var(--texto-menor);color:var(--color-texto-secundario);margin-top:3px}
+.ver-item.abierto .ver-item-fuente{display:block}
+.ver-item-fuente .cita::before{content:none}
+.ver-item>.ver-exig{font-size:11px;padding:1px 8px}
+.ver-cond{display:block;margin:4px 0 0;padding:3px 8px;font-size:var(--texto-menor);color:var(--color-texto);background:var(--fondo-superficie);border-left:3px solid var(--color-principal);border-radius:0 4px 4px 0}
+.ver-cond.cond-FACULTATIVO{border-left:3px dashed var(--color-principal-oscuro)}
+
+/* ---- Autodiagnóstico: bloque para guardar y retomar el avance, debajo de las ventanas ---- */
+.guardar{margin-top:24px;border-left:5px solid var(--color-principal)}
+.guardar p{max-width:90ch}

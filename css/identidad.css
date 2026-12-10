@@ -1,0 +1,101 @@
+/* ==========================================================================
+   IDENTIDAD VISUAL
+   Este es el archivo que edita Comunicaciones. Cambia colores, tipografías,
+   tamaños, radios y medidas de toda la herramienta sin tocar el programa ni
+   los demás estilos. Guía paso a paso: docs/guia_comunicaciones.md.
+
+   Reglas:
+   - Un valor por variable. Cada una dice para qué sirve.
+   - Los valores vienen del estándar institucional de diseño digital de
+     Supereduc (Brand Kit Web, css/tokens.css). Paleta institucional: azul
+     oscuro #25306B, azul claro #006BB9, blanco grisáceo #EDF0F5 y rojo
+     #FF1D3D. Los colores de estado (positivo, alerta) son los del mismo
+     estándar.
+   - Los colores tienen significado y no se intercambian: el principal (azul
+     claro) marca lo que la persona hace y avanza; el oscuro (azul oscuro),
+     la marca, los títulos y lo que ya está fijo; el positivo, solo el
+     aviso «Guardado»; el de alerta, solo los avisos de error y el botón
+     que borra. El rojo institucional es de acento: decora y enmarca, no
+     lleva texto pequeño (su contraste con blanco es 3,8:1).
+   - Ningún color informa por sí solo: cada estado y cada etiqueta lleva
+     siempre su texto.
+   - Texto y fondo deben mantener contraste AA (4,5:1; 3:1 en bordes de
+     controles y texto grande). Si cambia un color, verifique sus pares
+     (lista al final).
+   - Los logos e imágenes no están aquí: se reemplazan en la carpeta
+     imagenes/, con el mismo nombre de archivo.
+   ========================================================================== */
+:root{
+  /* ---- Colores ---- */
+  --color-principal:#006BB9;          /* Azul claro institucional. Botones, enlaces de acción, avance y casillas marcadas. */
+  --color-principal-oscuro:#25306B;   /* Azul oscuro institucional. Marca, botón principal al pasar el cursor, etiqueta «Obligatorio». */
+  --color-texto:#25306B;              /* Texto general y títulos (azul oscuro institucional). */
+  --color-texto-secundario:#4B5563;   /* Notas, citas, rótulos y cuentas. */
+  --color-enlace:#006BB9;             /* Enlaces del texto. */
+  --color-alerta:#BE0A1F;             /* Botones que borran (error-900 del estándar). */
+  --alerta-borde:#FF1D3D;             /* Rojo institucional. Barra lateral de los avisos de error. */
+  --blanco:#FFFFFF;                   /* Texto sobre fondos de color y halo del foco. */
+  --color-principal-fondo:#E7F0FA;    /* Fondo suave del principal (action-subtle del estándar): opción elegida, contenido marcado, etiquetas. */
+  --color-positivo:#1B5E20;           /* Aviso «Guardado» (success-900 del estándar). */
+  --color-acento:#FF1D3D;             /* Rojo institucional. Decorativo: línea bajo los títulos. Sin texto pequeño. */
+  --degradado-marca:linear-gradient(135deg,#25306B 0%,#006BB9 100%);   /* Degradado institucional: bloques de portada y barras de avance. */
+
+  /* ---- Fondos y bordes ---- */
+  --fondo-suave:#EDF0F5;              /* Blanco grisáceo institucional. Fondo de la página y de los bloques secundarios. */
+  --fondo-superficie:#FFFFFF;         /* Cajas, barra superior y campos. */
+  --borde-suave:#D5DBE6;              /* Bordes de cajas y separadores. */
+  --borde-control:#5D6B86;            /* Bordes de campos y opciones (3:1 sobre blanco). */
+  --foco:#FF1D3D;                     /* Contorno del foco del teclado (3 px, con halo blanco). */
+
+  /* ---- Marco institucional (encabezado y pie del Brand Kit Web: components/ y css/site.css) ---- */
+  --marco-banner-a:#25306B;           /* Fondo del banner superior, arriba: el mismo tono del borde superior de la imagen. */
+  --marco-banner-b:#2C3D9E;           /* Fondo del banner superior, abajo: el mismo tono del borde inferior de la imagen. */
+  --marco-aviso-claro:#006BB9;        /* Franja del aviso de prevalencia, tono claro. */
+  --marco-aviso-oscuro:#006BB9;       /* Franja del aviso de prevalencia, tono oscuro. */
+  --marco-aviso-texto:#FFFFFF;        /* Texto de la franja del aviso. */
+  --marco-pie-a:#071C35;              /* Fondo del pie, arriba (pie del kit). */
+  --marco-pie-b:#0A2240;              /* Fondo del pie, abajo (pie del kit). */
+  --marco-pie-texto:#CFE3FF;          /* Líneas institucionales del pie (pie del kit). */
+
+  /* ---- Tipografía (sin fuentes web: se usa la primera que esté instalada) ---- */
+  --fuente-texto:"gobCL","Museo Sans","Source Sans 3","Segoe UI",Arial,sans-serif;     /* Texto general. */
+  --fuente-titulos:"gobCL","Museo Sans","Source Sans 3","Segoe UI",Arial,sans-serif;   /* Títulos. */
+  --texto-base:16px;                  /* Tamaño del texto general. */
+  --texto-lectura:17px;               /* Bajadas y textos de lectura. */
+  --texto-menor:13px;                 /* Mínimo: notas, rótulos y etiquetas. Nunca menos. */
+  --interlineado:1.6;                 /* Interlineado general. */
+  --peso-titulo:800;                  /* Peso de los títulos. */
+  --peso-negrita:700;                 /* Peso de rótulos y botones. */
+
+  /* ---- Formas ---- */
+  --radio-bloque:8px;                 /* Cajas y ventanas (radius-8 del estándar). */
+  --radio-control:4px;                /* Botones y campos (radius-4 del estándar). */
+  --radio-pildora:999px;              /* Opciones Sí/No, etiquetas y barras de avance. */
+  --borde-fino:1.5px;                 /* Bordes de cajas y separadores. */
+  --borde-normal:1.5px;               /* Bordes de botones y campos. */
+  --sombra-barra:0 1px 6px rgba(31,47,90,.16);   /* Sombra de la barra superior fija. */
+  --sombra-tarjeta:0 1px 2px rgba(31,47,90,.06),0 4px 14px rgba(31,47,90,.07);    /* Sombra de cajas y ventanas. */
+  --sombra-elevada:0 2px 4px rgba(31,47,90,.08),0 12px 28px rgba(31,47,90,.14);   /* Sombra de una entrada de la portada al pasar el cursor. */
+
+  /* ---- Medidas de página ---- */
+  --ancho-contenido:1200px;           /* Ancho máximo del contenido. */
+  --ancho-portada:1100px;             /* Ancho máximo de la portada (inicio). */
+  --ancho-ventanas:1680px;            /* Ancho máximo del autodiagnóstico (dos ventanas). */
+  --margen-lateral:20px;              /* Margen lateral en escritorio. */
+  --margen-lateral-movil:16px;        /* Margen lateral en celular. */
+  --barra-alto:58px;                  /* Alto de la barra fija. El programa lo reemplaza por el alto medido. */
+}
+
+/* Pares de contraste que usa la herramienta (texto sobre fondo). Verifíquelos al cambiar un color:
+   --color-texto sobre --fondo-suave y --fondo-superficie
+   --color-texto-secundario sobre --fondo-suave y --fondo-superficie
+   --color-enlace sobre --fondo-suave y --fondo-superficie
+   --blanco sobre --color-principal y --color-principal-oscuro
+   --color-alerta sobre --fondo-superficie
+   --color-principal sobre --color-principal-fondo y --fondo-superficie
+   --color-principal-oscuro sobre --fondo-suave
+   --color-positivo sobre --fondo-superficie; --blanco sobre --color-positivo
+   --blanco sobre los dos extremos de --degradado-marca
+   --marco-aviso-texto sobre --marco-aviso-claro y --marco-aviso-oscuro
+   --blanco y --marco-pie-texto sobre --marco-pie-a y --marco-pie-b
+   Bordes (3:1): --borde-control, --color-principal y --foco sobre --fondo-superficie */

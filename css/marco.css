@@ -1,0 +1,65 @@
+/* MARCO
+   Lo que rodea a las vistas: encabezado institucional, bloque de portada de la herramienta, barra fija y pie.
+   Sus elementos están en plantilla.html; el bloque de portada lo llena modulos/marco.js. */
+
+/* ---- Encabezado institucional: banner y una línea de aviso ----
+   El banner mide lo mismo en todas las vistas. No queda fijo: al bajar se va con la página y arriba queda la barra. */
+.cab-banner{line-height:0;background:linear-gradient(180deg,var(--marco-banner-a) 0%,var(--marco-banner-b) 100%)}
+.cab-banner img{display:block;width:100%;height:auto;max-height:96px;object-fit:contain;object-position:center}
+.cab-aviso{padding:5px 20px;background:linear-gradient(357deg,var(--marco-aviso-claro) 0%,var(--marco-aviso-oscuro) 100%);color:var(--marco-aviso-texto);text-align:center}
+.cab-aviso p{margin:0;font-size:14px;font-weight:600;line-height:1.4}
+
+/* ---- Bloque de portada de la herramienta: va entre el encabezado y la barra, y también se va al bajar ---- */
+.cartel{background:var(--degradado-marca);color:var(--blanco)}
+.cartel:empty{display:none}
+.cartel-in{max-width:var(--ancho-ventanas);margin:0 auto;padding:40px var(--margen-lateral);display:flex;align-items:center;gap:28px;min-height:220px}
+.cartel-autodiagnostico{--icono:var(--icono-autodiagnostico)}
+.cartel .icono{flex:none;width:104px;height:104px;border-radius:50%;background:rgba(255,255,255,.14);border:2px solid rgba(255,255,255,.35);display:grid;place-items:center}
+.cartel .icono::before{content:"";width:52px;height:52px;background:var(--blanco);-webkit-mask:var(--icono) center/contain no-repeat;mask:var(--icono) center/contain no-repeat}
+.cartel-titulo{font-family:var(--fuente-titulos);font-weight:var(--peso-titulo);font-size:clamp(28px,4vw,46px);line-height:1.15;margin:0}
+.cartel-titulo::after{content:"";display:block;width:72px;height:5px;border-radius:var(--radio-pildora);background:var(--color-acento);margin-top:12px}
+.cartel-bajada{font-size:var(--texto-lectura);line-height:1.5;margin:12px 0 0;max-width:68ch}
+
+/* ---- Barra fija: nombre de la herramienta, aviso de guardado y botón para guardar el avance ---- */
+.barra{position:sticky;top:0;z-index:20;background:var(--fondo-superficie);box-shadow:var(--sombra-barra)}
+.barra-in{max-width:var(--ancho-contenido);margin:0 auto;padding:6px var(--margen-lateral);display:flex;align-items:center;gap:8px 14px;min-height:52px}
+.barra-titulo{flex:none;font-family:var(--fuente-titulos);font-weight:var(--peso-titulo);font-size:16px;color:var(--color-texto);text-decoration:none;line-height:1.2}
+.barra-botones{flex:none;display:flex;align-items:center;gap:12px;margin-left:auto}
+.barra-marca{font-size:var(--texto-menor);color:var(--color-texto-secundario)}
+.barra-marca.ok{display:inline-flex;align-items:center;gap:6px;color:var(--color-positivo);font-weight:var(--peso-negrita);cursor:default}
+.barra-marca.ok::before{content:"✓";display:grid;place-items:center;width:16px;height:16px;border-radius:50%;background:var(--color-positivo);color:var(--blanco);font-size:11px;line-height:1}
+
+/* ---- Íconos: dibujos incrustados, que se pintan como máscara con el color del elemento ---- */
+:root{
+  --icono-autodiagnostico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 3h6v4H9z'/%3E%3Cpath d='M15 5h3a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h3'/%3E%3Cpath d='m9 14 2 2 4-4'/%3E%3C/svg%3E");
+  --icono-construir:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 20h4L19.5 8.5l-4-4L4 16z'/%3E%3Cpath d='m13 7 4 4'/%3E%3Cpath d='M13 20h7'/%3E%3C/svg%3E");
+  --icono-candado:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='5' y='11' width='14' height='10' rx='2'/%3E%3Cpath d='M8 11V7a4 4 0 0 1 8 0v4'/%3E%3C/svg%3E");
+  --icono-descarga:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 4v11'/%3E%3Cpath d='m7 11 5 5 5-5'/%3E%3Cpath d='M5 20h14'/%3E%3C/svg%3E");
+}
+
+/* ---- Contenido ---- */
+.marco{max-width:var(--ancho-contenido);margin:0 auto;padding:24px var(--margen-lateral) 48px}
+main{min-width:0}
+main:focus{outline:none}
+
+/* ---- Pie ---- */
+.pie{background:linear-gradient(180deg,var(--marco-pie-a) 0%,var(--marco-pie-b) 100%);color:var(--blanco);margin-top:20px}
+.pie-in{max-width:var(--ancho-contenido);margin:0 auto;padding:40px var(--margen-lateral) 24px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 32px;align-items:center}
+.pie-logo{display:block;width:146px;height:auto;grid-row:1 / span 2}
+.pie-aviso{font-weight:600;max-width:80ch;margin:0}
+.pie-inst{font-size:14px;line-height:1.5;color:var(--marco-pie-texto);margin:0}
+.pie a{color:var(--blanco)}
+.pie a:hover,.pie a:focus-visible{text-decoration:underline}
+.pie-portales{max-width:var(--ancho-contenido);margin:0 auto;padding:28px var(--margen-lateral) 0;display:flex;gap:16px;flex-wrap:wrap;justify-content:center}
+.pie-portales a{flex:1 1 200px;max-width:280px;text-align:center;font-weight:700;line-height:1.3;text-decoration:none;padding:12px 16px;border:1px solid rgba(255,255,255,.35);border-radius:8px}
+.pie-cols{max-width:var(--ancho-contenido);margin:0 auto;padding:8px var(--margen-lateral) 28px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px 32px;font-size:14px;line-height:1.5;color:var(--marco-pie-texto)}
+.pie-cols h2{font-size:15px;color:var(--blanco);margin:14px 0 6px}
+.pie-cols h2:first-child{margin-top:0}
+.pie-cols ul{list-style:none;margin:0;padding:0}
+.pie-cols li{margin:4px 0}
+.pie-cols p{margin:2px 0}
+.pie-redes{display:flex;flex-wrap:wrap;gap:4px 14px}
+.pie-fondo{text-align:center;padding:20px var(--margen-lateral) 28px;border-top:1px solid rgba(255,255,255,.12);color:var(--marco-pie-texto);font-size:14px}
+.pie-fondo p{margin:0}
+.pie-version{font-size:var(--texto-menor);opacity:.85}
+.pie-franja{display:block;width:100%;height:44px;object-fit:cover;object-position:center}

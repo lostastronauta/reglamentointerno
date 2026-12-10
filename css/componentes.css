@@ -1,0 +1,47 @@
+/* COMPONENTES
+   Piezas que se repiten: botones, barra de medida, etiqueta de exigencia, cita, opciones Sí/No, cajas, notas y avisos.
+   Las arma modulos/componentes.js o las vistas. */
+
+/* ---- Botones ---- */
+.btn{font:inherit;font-weight:var(--peso-negrita);font-size:15px;border-radius:var(--radio-control);padding:8px 14px;cursor:pointer;border:var(--borde-normal) solid var(--color-principal);line-height:1.2;text-decoration:none;display:inline-block}
+.btn-pri{background:var(--color-principal);color:var(--blanco);box-shadow:0 2px 6px rgba(0,107,185,.28)}
+.btn-sec{background:var(--fondo-superficie);color:var(--color-principal)}
+.btn-chico{font-size:14px;padding:6px 10px}
+.btn-pri:hover{background:var(--color-principal-oscuro);border-color:var(--color-principal-oscuro)}
+.btn-sec:hover{background:var(--fondo-suave)}
+.btn-alerta{background:var(--fondo-superficie);color:var(--color-alerta);border-color:var(--color-alerta)}
+.btn-descarga{display:inline-flex;align-items:center;gap:8px}   /* botón que descarga un archivo: lleva una flecha */
+.btn-descarga::before{content:"";width:16px;height:16px;background:currentColor;-webkit-mask:var(--icono-descarga) center/contain no-repeat;mask:var(--icono-descarga) center/contain no-repeat}
+.enlace{font:inherit;font-size:14px;background:none;border:0;padding:0;color:var(--color-enlace);text-decoration:underline;cursor:pointer}   /* botón con aspecto de enlace */
+
+/* ---- Barra de medida (avance) ---- */
+.medidor{flex:1 1 auto;max-width:220px;height:10px;border-radius:var(--radio-pildora);background:var(--color-principal-fondo);overflow:hidden;box-shadow:inset 0 0 0 1px rgba(31,47,90,.18)}
+.medidor span{display:block;height:100%;border-radius:var(--radio-pildora);background:var(--degradado-marca)}
+
+/* ---- Etiqueta de exigencia de un contenido: siempre con su texto ---- */
+.ver-exig{display:inline-block;font-size:var(--texto-menor);font-weight:var(--peso-negrita);text-transform:uppercase;letter-spacing:.05em;line-height:1.5;padding:1px 10px;border-radius:var(--radio-pildora);background:var(--fondo-suave);color:var(--color-texto-secundario);white-space:nowrap}
+.exig-OBLIGATORIO{background:var(--color-principal-oscuro);color:var(--blanco)}
+.exig-CONDICIONAL{background:var(--color-principal-fondo);color:var(--color-principal)}
+.exig-FACULTATIVO{background:var(--fondo-superficie);color:var(--color-principal-oscuro);box-shadow:inset 0 0 0 1.5px var(--color-principal-oscuro)}
+
+/* ---- Cita de origen ---- */
+.cita{display:inline-block;font-size:var(--texto-menor);color:var(--color-texto-secundario);white-space:nowrap}
+.cita::before{content:"· "}
+
+/* ---- Preguntas Sí/No y casillas ---- */
+.grupo{border:0;margin:0 0 14px;padding:0}
+.grupo legend{display:block;font-size:15px;font-weight:var(--peso-negrita);margin-bottom:4px;padding:0}
+.opciones{display:flex;gap:8px;flex-wrap:wrap}
+.opcion{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border:var(--borde-normal) solid var(--borde-control);border-radius:var(--radio-pildora);cursor:pointer;background:var(--fondo-superficie);font-size:15px}
+.opcion:has(input:checked){border-color:var(--color-principal);background:var(--color-principal-fondo);color:var(--color-principal);font-weight:var(--peso-negrita)}
+.opcion input{accent-color:var(--color-principal);width:18px;height:18px;margin:0}
+.confirmar{display:inline-flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:14px}
+.marca-rev{display:inline-flex;gap:8px;align-items:center;cursor:pointer;font-size:15px}   /* casilla con su rótulo */
+.marca-rev input{width:18px;height:18px;accent-color:var(--color-principal);margin:0}
+
+/* ---- Cajas, notas y avisos ---- */
+.caja{background:var(--fondo-superficie);border:var(--borde-fino) solid var(--borde-suave);border-radius:var(--radio-bloque);box-shadow:var(--sombra-tarjeta);padding:20px 24px;margin:0 0 16px}
+.caja h2{font-size:20px;font-weight:var(--peso-titulo);margin-bottom:8px}
+.acciones{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;align-items:center}
+.nota{font-size:14px;color:var(--color-texto-secundario);margin:6px 0 0}
+.aviso{background:var(--fondo-superficie);border-left:3px solid var(--alerta-borde);padding:6px 12px;margin:0 0 6px;font-size:15px}
